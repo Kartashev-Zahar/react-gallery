@@ -100,7 +100,7 @@ function App() {
           <div className="container">Ошибка: {error}</div>
         ) : (
           <>
-            <Gallery paintings={currentPaintings} />
+            <Gallery paintings={currentPaintings} searchQuery={searchQuery} />
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}

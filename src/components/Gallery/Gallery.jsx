@@ -1,9 +1,15 @@
 import GalleryCard from './GalleryCard/GalleryCard';
 import './Gallery.scss';
 
-function Gallery({ paintings }) {
+function Gallery({ paintings, searchQuery }) {
   if (!paintings || paintings.length === 0) {
-    return <div className="container">По вашему запросу</div>;
+    return (
+      <div className="container">
+        {searchQuery.trim() !== ''
+          ? `По запросу "${searchQuery}" ничего не найдено`
+          : 'Нет картин для отображения'}
+      </div>
+    );
   }
 
   return (
